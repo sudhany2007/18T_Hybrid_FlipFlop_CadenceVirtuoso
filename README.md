@@ -30,11 +30,11 @@ A full-custom VLSI implementation of an 18-transistor Hybrid Flip-Flop (HFF) in 
 | Standby data retention | Verified |
 | Post-layout simulation | Completed |
 
-## Repository Structure
+## Project Files
 
 - `sudhu/` — Cadence design and simulation files
-- `HFF_Project_Report.pdf` — Detailed methodology, analysis and results
-- `VLSIProject.mp4` — Project demonstration
+- [Project Report](./HFF_Project_Report.pdf) — Detailed methodology, analysis and results
+- [Demonstration Video](https://drive.google.com/file/d/15mak6-Y4iv_InY2m0tEDxIOPAvVDd-z7/view?usp=sharing) — Project walkthrough and simulation results
 
 ## Accessing the Design
 
