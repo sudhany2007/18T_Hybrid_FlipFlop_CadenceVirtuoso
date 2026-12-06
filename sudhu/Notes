@@ -1,0 +1,143 @@
+OTHERS:cds.lib
+SOFTINCLUDE /home/vlsilab/cds.lib
+DEFINE HFF /home/vlsilab/sudhu/HFF
+
+SERVER: cds.lib
+SOFTINCLUDE /home/install/IC618/share/cdssetup/cds.lib
+DEFINE HFF /home/workspace/sudhu/HFF
+
+MANI:
+SOFTINCLUDE /home/install/IC618/share/cdssetup/cds.lib
+SOFTINCLUDE /home/install/FOUNDRY/cds.lib
+DEFINE HFF ./HFF
+DEFINE avTech /home/install/ASSURA41/tools.lnx86/assura/etc/avtech/avTech
+
+clk to q delay: tplh
+when data = 1, delay between clk(0-1.8) 0.9v to out (0-1.8) 0.9v
+when data = 0, delay between clk(1.8-0) 0.9v to out(1.8-0) 0.9v
+
+tdd = 2.2n:
+tpCQ = tplh+tphl/2 = 110.66 ps + 113.14 ps / 2 = 111.9 ps
+delay(?wf1 v("/CLK" ?result "tran") ?value1 0.9 ?edge1 "rising" ?nth1 2 ?td1 0.0 ?tol1 nil ?wf2 v("/OUT" ?result "tran") ?value2 0.9 ?edge2 "rising" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil) / 2 + delay(?wf1 v("/CLK" ?result "tran") ?value1 0.9 ?edge1 "rising" ?nth1 3 ?td1 0.0 ?tol1 nil ?wf2 v("/OUT" ?result "tran") ?value2 0.9 ?edge2 "falling" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil) / 2
+
+Setup time is how long DATA must be stable before the rising clock edge so it is captured correctly.
+Hold time is how long DATA must stay stable after the rising clock edge.
+
+tdd_max is the latest arrival of the Data, closer to the CLK edge, that we can accept the flip flop as "working".
+cutoff rule**
+tplh = 110.66ps
+tplh+10% = 110.66+11.066 = 121.7ps (setup time taken where tpLH increases 10% above its nominal value.)
+find tdd at which tplh = 121.7ps. ans = approx. 2.61ps
+using sweeping tdd (2.6n, 2.75n, 16 step, linear mode):
+Setup Time = 3ps-tdd = 0.39ps approx.
+
+back to tdd = 2.2n:
+tpDQ = setup time + tpCQ(when tdd = 2.2n) = 390 ps + 111.9 ps = 502 ps (about 0.50 ns).
+
+Hold time answers one question: after the clock edge, how long must DATA stay unchanged for the flip-flop to remember it
+
+PART A
+tdd = 1.5n, PW = 1.9n, tplh = 109.7, tphl = 113.1ps, tpCQ = 111.4[s
+
+now cutoff = 109.7*1.10 = 120.8ps
+
+PART B
+tdd = 1.5, pw = sweep 1.3 to 1.4ns, 11 steps:
+IN graph, the next pw point below 120.8ps = 1.33ns. => pw_min = 1.33ns.
+Hold Time = pw_min - 1.40ps = 1.33-1.4 = -0.07ns(-70ps)
+
+PART C
+no sweep, 
+tpDQ = Setup Time + tpCQ = 390+111.9 = 502ps /////////didnt print
+
+
+4
+STANDBY LEAKAGE (SKIPPED)
+
+5
+POWER VS VDD SUPPLY VOLTAGE CURVE
+
+[
+BEFORE THIS, STATUS OF SUPPLLIES:
+hff -> schematic -> spectre_state5
+Vdd = vdc 1.8V, 
+DATA = vpulse 1.8V Rise,Fall = 100ps, Period = 4ns, Delay tdd= 2.2ns, Pulse width pw= 1.9n
+]
+
+CHANGES:
+CLK = 100MHz, DATA Toggling every cycle
+VDD = vdd
+CLK: Voltage 1 / Voltage 2	0 / vdd
+     Delay / Rise / Fall / Pulse width / Period	5n / 100p / 100p / 4.9n / 10n
+DATA: Voltage 1 / Voltage 2	0 / vdd
+      Delay / Rise / Fall / Pulse width / Period	tdd / 100p / 100p / pw / 20n
+
+set variables:
+vdd = 1.8, tdd = 11n, pw = 9.9n
+
+In Analyses → Choose → tran, set Stop Time to 105n and Accuracy to conservative
+
+OUTPUTS ROWS:
+Pavg:
+-1 * average(clip((VAR("vdd") * i("/V2/PLUS" ?result "tran") + v("/CLK" ?result "tran") * i("/V0/PLUS" ?result "tran") + v("/DATA" ?result "tran") * i("/V1/PLUS" ?result "tran")) 25n 105n))
+OUTPUT_level:
+value(v("/OUT" ?result "tran") 104n)
+
+update tpLH, tpHL, tpCQ: "?value1 0.9" to "?value1 (VAR("vdd") / 2)"
+
+Parametric Analysis:untick pw, tdd, add and tick vdd
+vdd: 0.8 to 1.8, 11 steps, linear
+
+Plot Pavg, tpCQ vs Vdd
+
+
+6
+POWER VS FREQUENCY CURVE
+
+CHANGES:
+V0 (CLK)	Delay time	0.5/fclk
+V0 (CLK)	Pulse width	0.5/fclk-1e-10
+V0 (CLK)	Period	1/fclk
+V1 (DATA)	Delay time	1/fclk
+V1 (DATA)	Pulse width	1/fclk-1e-10
+V1 (DATA)	Period	2/fclk
+
+Variables set fclk = 100e6 and vdd = 1.8
+
+Stop Time 105n, Accuracy conservative
+
+#Outputs=>Setup->new row: fOUT - frequency(clip(v("/OUT" ?result "tran") 25n 105n))
+
+Parametric analysis
+untick vdd, pw, tdd
+create fclk, From/To, Step Mode Linear
+Start Point 100e6, End Point 1e9, Step Value 10
+
+Plot only Pavg
+
+7 
+PVT
+
+From SF
+
+OLD:
+tpCQ= ((delay(?wf1 v("/CLK" ?result "tran") ?value1 0.9 ?edge1 "rising" ?nth1 2 ?td1 0.0 ?tol1 nil ?wf2 v("/OUT" ?result "tran") ?value2 0.9 ?edge2 "rising" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil) / 2) + (delay(?wf1 v("/CLK" ?result "tran") ?value1 0.9 ?edge1 "rising" ?nth1 3 ?td1 0.0 ?tol1 nil ?wf2 v("/OUT" ?result "tran") ?value2 0.9 ?edge2 "falling" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil) / 2))
+
+NEW
+tpCQ = ((delay(?wf1 clip(v("/CLK" ?result "tran") 12n 105n) ?value1 (VAR("vdd") / 2) ?edge1 "rising" ?nth1 1 ?td1 0.0 ?tol1 nil ?wf2 clip(v("/OUT" ?result "tran") 12n 105n) ?value2 (VAR("vdd") / 2) ?edge2 "rising" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil) / 2) + (delay(?wf1 clip(v("/CLK" ?result "tran") 12n 105n) ?value1 (VAR("vdd") / 2) ?edge1 "rising" ?nth1 2 ?td1 0.0 ?tol1 nil ?wf2 clip(v("/OUT" ?result "tran") 12n 105n) ?value2 (VAR("vdd") / 2) ?edge2 "falling" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil) / 2))
+
+Temperature: 27, 100 degree C
+ADE L -> SEtup -> Model Libraries -> NN,SS,SF,FS,FF
+Simulation -> Netlist -> Recreate (for each NN, SS, etc).
+PLotting append (tpCQ tick, OUT_check tick only once)
+Paras -> tick only vdd, run
+Two graphs (27, 100)
+
+Made table: 1v, 1.8v, 27C, 100C, All corners
+
+
+
+LAYOUT
+LVS check:
+Had to change the variable wp(fingerwidth) to number values.
+

@@ -1,0 +1,1 @@
+artistResMgrCalcExprSetup("true" "plot" "E0" "delay(?wf1 v("/CLK" ?result "tran"), ?value1 0.9, ?edge1 "rising", ?nth1 3, ?td1 0.0, ?tol1 nil, ?wf2 v("/OUT" ?result "tran"), ?value2 0.9, ?edge2 "falling", ?nth2 1, ?tol2 nil,  ?td2 nil , ?stop nil, ?multiple nil)")

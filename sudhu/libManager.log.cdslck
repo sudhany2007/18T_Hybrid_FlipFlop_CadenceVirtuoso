@@ -1,0 +1,16 @@
+#
+# Edit Lock-Stake file. CAUTION: Please do not change.
+#
+# Information about current Edit Lock Owner.
+#
+LockStakeVersion               1.1
+LoginName                      vlsilab
+HostName                       cad1
+ProcessIdentifier              160935
+ProcessCreationTime_UTC        1795288169
+ProcessCreationTime_Readable   Sun Nov 22 00:39:29 2026 IST
+AppIdentifier                  /home/install/IC618/tools/dfII/bin/64bit/libManager
+OSType                         lnx86
+ReasonForPlacingEditLock       log file
+FilePathUsedToEditLock         /home/vlsilab/sudhu/libManager.log
+TimeEditLocked                 Sun Nov 22 00:39:33 2026 IST

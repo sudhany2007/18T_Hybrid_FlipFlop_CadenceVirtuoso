@@ -1,0 +1,16 @@
+#
+# Edit Lock-Stake file. CAUTION: Please do not change.
+#
+# Information about current Edit Lock Owner.
+#
+LockStakeVersion               1.1
+LoginName                      vlsilab
+HostName                       cad1
+ProcessIdentifier              160176
+ProcessCreationTime_UTC        1795288167
+ProcessCreationTime_Readable   Sun Nov 22 00:39:27 2026 IST
+AppIdentifier                  /home/install/IC618/tools.lnx86/dfII/bin/64bit/virtuoso
+OSType                         lnx86
+ReasonForPlacingEditLock       
+FilePathUsedToEditLock         /home/vlsilab/sudhu/HFF/hff_core/physConfig/physExpand.cfg
+TimeEditLocked                 Sun Nov 22 09:33:20 2026 IST

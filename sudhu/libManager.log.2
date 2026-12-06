@@ -1,0 +1,622 @@
+\o Program:		@(#)$CDS: libManager version 6.1.8 - CAT37 10/18/2022 20:11 (sjfdcl1032) $
+\o Sub version:		sub-version  s292 
+\o Arguments:		-unmapped -mpssession virtuoso317106 -mpshost cadence 
+\o Working Directory:	cadence:/home/workspace/sudhu
+\o 64-bit offsets
+\o Qt version: 		5.9.1
+\o changeWorkingDir("/home/workspace/sudhu") unnecessary.
+\o ddSetForcedLib("") unnecessary.
+\o Log file is "/home/workspace/sudhu/libManager.log.2".
+\o Opening libManager window.
+\a nrSetWindowVisibility(cdsLibManager "show")
+\o MPS service: map window
+\o Library Manager customization server connected.
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrResizeWindow(cdsLibManager list(1036 103 602 491))
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_PavgVdd"
+\a cdsLibManager->cellLineEdit->value = "hff_PavgVdd"
+\a lmgrLogShowPopup("mainListPopup1" 46 46 2 "hff_PavgVdd")
+\a cdsLibManager->copySimpleButton->value = t
+\a copyCellForm->SkipLibrariesEdit->value = "*"
+\a copyCellForm->SkipLibrariesEdit->value = "*"
+\a copyCellForm->CopyFromLibrary->value = "HFF"
+\a copyCellForm->CopyToLibrary->value = "HFF"
+\a copyCellForm->CopyFromCell->value = "hff_PavgVdd"
+\a copyCellForm->CopyToCell->value = "hff_PavgVdd"
+\a copyCellForm->ViewsToCopy->value = "PavgVSVdd schematic"
+\a copyCellForm->SkipLibrariesEdit->value = ""
+\a copyCellForm->SkipLibrariesEdit->value = "Sky_water_130nm US_8ths ahdlLib analogLib basic cdsDefTechLib cds_ff_mpt cds_ff_mpt_scl connectLib functional gpdk045 gpdk045_sc gpdk45_iolib gpdk090 gpdk090_sc gpdk180 gpdk180_sc rfExamples rfLib rfTlineLib sample"
+\a nrSetWindowVisibility(copyCellForm "show")
+\a nrSetCurrentWindow(copyCellForm)
+\a nrResizeWindow(copyCellForm list(1093 28 468 659))
+\a copyCellForm->CopyToCell->value = "hff_postlayout"
+\a nrDialogAccept(copyCellForm)
+\a copyCellForm->OK->value = t
+\o Beginning simple copy to library "HFF".
+\o Processing files to be copied...
+\a nrSetWindowVisibility(workingDialogForm "show")
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(workingDialogForm)
+\a nrResizeWindow(workingDialogForm list(1191 205 273 133))
+\a nrResizeWindow(copyCellForm list(1093 -9 468 659))
+\o Copy succeeded.
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_PavgVdd"
+\a cdsLibManager->cellLineEdit->value = "hff_PavgVdd"
+\a copyCellForm->SkipLibrariesEdit->value = "*"
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrResizeWindow(workingDialogForm list(1191 168 273 133))
+\a cdsLibManager->cellListBox->value = "hff_postlayout"
+\a cdsLibManager->cellLineEdit->value = "hff_postlayout"
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff"
+\a cdsLibManager->cellLineEdit->value = "hff"
+\a cdsLibManager->cellListBox->value = "hff_PVT"
+\a cdsLibManager->cellLineEdit->value = "hff_PVT"
+\a cdsLibManager->cellListBox->value = "hff_PavgVdd"
+\a cdsLibManager->cellLineEdit->value = "hff_PavgVdd"
+\a cdsLibManager->cellListBox->value = "hff_core"
+\a cdsLibManager->cellLineEdit->value = "hff_core"
+\a cdsLibManager->FileNewCVButton->value = t
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_core"
+\a cdsLibManager->cellLineEdit->value = "hff_core"
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 5 0)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_core"
+\a cdsLibManager->cellLineEdit->value = "hff_core"
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_core"
+\a cdsLibManager->cellLineEdit->value = "hff_core"
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = "symbol"
+\a cdsLibManager->viewLineEdit->value = "symbol"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 12 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\o MPS service: map window
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff_postlayout"
+\a cdsLibManager->cellLineEdit->value = "hff_postlayout"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->cellListBox->value = "hff_postlayout"
+\a cdsLibManager->cellLineEdit->value = "hff_postlayout"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->cellListBox 5 0)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_postlayout"
+\a cdsLibManager->cellLineEdit->value = "hff_postlayout"
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 1 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 1 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff"
+\a cdsLibManager->cellLineEdit->value = "hff"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->cellListBox 0 0)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff"
+\a cdsLibManager->cellLineEdit->value = "hff"
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->cellListBox->value = "hff_PavgVdd"
+\a cdsLibManager->cellLineEdit->value = "hff_PavgVdd"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->cellListBox->value = "hff"
+\a cdsLibManager->cellLineEdit->value = "hff"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 0 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff_PavgVdd"
+\a cdsLibManager->cellLineEdit->value = "hff_PavgVdd"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 1 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a lmgrLogShowPopup("mainListPopup2" 75 27 2 "schematic")
+\a cdsLibManager->copySimpleButton->value = t
+\a copyViewForm->SkipLibrariesEdit->value = "*"
+\a copyViewForm->SkipLibrariesEdit->value = "*"
+\a copyViewForm->CopyFromLibrary->value = "HFF"
+\a copyViewForm->CopyToLibrary->value = "HFF"
+\a copyViewForm->CopyFromCell->value = "hff_PavgVdd"
+\a copyViewForm->CopyFromView->value = "schematic"
+\a copyViewForm->CopyToCell->value = "hff_PavgVdd"
+\a copyViewForm->CopyToView->value = "schematic"
+\a copyViewForm->ViewsToCopy->value = "schematic"
+\a copyViewForm->SkipLibrariesEdit->value = ""
+\a copyViewForm->SkipLibrariesEdit->value = "Sky_water_130nm US_8ths ahdlLib analogLib basic cdsDefTechLib cds_ff_mpt cds_ff_mpt_scl connectLib functional gpdk045 gpdk045_sc gpdk45_iolib gpdk090 gpdk090_sc gpdk180 gpdk180_sc rfExamples rfLib rfTlineLib sample"
+\a nrSetWindowVisibility(copyViewForm "show")
+\a nrSetCurrentWindow(copyViewForm)
+\a nrResizeWindow(copyViewForm list(1093 28 468 671))
+\a copyViewForm->CopyToView->value = "schematic_new"
+\a nrDialogAccept(copyViewForm)
+\a copyViewForm->OK->value = t
+\o Beginning simple copy to library "HFF".
+\o Processing files to be copied...
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(workingDialogForm)
+\o Copy succeeded.
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_PavgVdd"
+\a cdsLibManager->cellLineEdit->value = "hff_PavgVdd"
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a nrSetCurrentWindow(cdsLibManager)
+\a copyViewForm->SkipLibrariesEdit->value = "*"
+\a nrResizeWindow(copyViewForm list(1093 -9 468 671))
+\a nrResizeWindow(workingDialogForm list(1191 242 273 133))
+\a cdsLibManager->viewListBox->value = "schematic_new"
+\a cdsLibManager->viewLineEdit->value = "schematic_new"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 2 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff_core"
+\a cdsLibManager->cellLineEdit->value = "hff_core"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff_PavgVdd"
+\a cdsLibManager->cellLineEdit->value = "hff_PavgVdd"
+\a cdsLibManager->viewListBox->value = "schematic_new"
+\a cdsLibManager->viewLineEdit->value = "schematic_new"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->cellListBox 2 0)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_PavgVdd"
+\a cdsLibManager->cellLineEdit->value = "hff_PavgVdd"
+\a cdsLibManager->viewListBox->value = "schematic_new"
+\a cdsLibManager->viewLineEdit->value = "schematic_new"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic_new"
+\a cdsLibManager->viewLineEdit->value = "schematic_new"
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = "schematic_new"
+\a cdsLibManager->viewLineEdit->value = "schematic_new"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 2 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetWindowVisibility(cdsLibManager "hide")
+\a _lmgrCloseIconify("cdsLibManager" 1)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_PavgVdd"
+\a cdsLibManager->cellLineEdit->value = "hff_PavgVdd"
+\a cdsLibManager->viewListBox->value = "schematic_new"
+\a cdsLibManager->viewLineEdit->value = "schematic_new"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic_new"
+\a cdsLibManager->viewLineEdit->value = "schematic_new"
+\a nrSetWindowVisibility(cdsLibManager "show")
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff_postlayout"
+\a cdsLibManager->cellLineEdit->value = "hff_postlayout"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 1 0)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_postlayout"
+\a cdsLibManager->cellLineEdit->value = "hff_postlayout"
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff"
+\a cdsLibManager->cellLineEdit->value = "hff"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 0 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff_core"
+\a cdsLibManager->cellLineEdit->value = "hff_core"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 5 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff_standby"
+\a cdsLibManager->cellLineEdit->value = "hff_standby"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 1 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff_PavgVdd"
+\a cdsLibManager->cellLineEdit->value = "hff_PavgVdd"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "schematic"
+\a cdsLibManager->viewLineEdit->value = "schematic"
+\a cdsLibManager->viewListBox->value = "schematic_new"
+\a cdsLibManager->viewLineEdit->value = "schematic_new"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 2 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff_core"
+\a cdsLibManager->cellLineEdit->value = "hff_core"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "layout_final"
+\a cdsLibManager->viewLineEdit->value = "layout_final"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 2 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_core"
+\a cdsLibManager->cellLineEdit->value = "hff_core"
+\a cdsLibManager->viewListBox->value = "layout_final"
+\a cdsLibManager->viewLineEdit->value = "layout_final"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "layout_final"
+\a cdsLibManager->viewLineEdit->value = "layout_final"
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->viewListBox->value = "av_extracted"
+\a cdsLibManager->viewLineEdit->value = "av_extracted"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->gdmXTView 0 0)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->cellListBox->value = "hff_tb"
+\a cdsLibManager->cellLineEdit->value = "hff_tb"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a lmgrLogShowPopup("mainListPopup1" 118 128 2 "hff_tb")
+\a cdsLibManager->editDeleteButton->value = t
+\a deleteForm->deleteFilterEdit->value = "*"
+\a deleteForm->notDeleteFilterEdit->value = "*"
+\a nrSetWindowVisibility(deleteForm "show")
+\a nrSetCurrentWindow(deleteForm)
+\a nrResizeWindow(deleteForm list(1014 133 627 425))
+\a deleteForm->OK->value = t
+\o QUESTION (CLM-199): The following 1 items are marked for deletion.  Are you sure?
+\a nrSetWindowVisibility(mcMBXDLG "show")
+\a nrSetCurrentWindow(mcMBXDLG)
+\a nrResizeWindow(mcMBXDLG list(1193 263 268 91))
+\a mcMBXDLG->pushButton1->value = t
+\o Deleting cell "hff_tb" from library "HFF".
+\a nrSetCurrentWindow(cdsLibManager)
+\o Deleted cell 'HFF/hff_tb'.
+\o Deletion of 1 cell done.
+\a cdsLibManager->cellLineEdit->value = ""
+\a nrResizeWindow(workingDialogForm list(1199 279 268 133))
+\a nrSetCurrentWindow(workingDialogForm)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a nrResizeWindow(deleteForm list(1014 59 627 425))
+\a nrResizeWindow(workingDialogForm list(1199 242 268 133))
+\a cdsLibManager->cellListBox->value = "hff_leak"
+\a cdsLibManager->cellLineEdit->value = "hff_leak"
+\a lmgrLogShowPopup("mainListPopup1" 69 73 2 "hff_leak")
+\a cdsLibManager->editDeleteButton->value = t
+\a nrSetCurrentWindow(deleteForm)
+\a nrResizeWindow(deleteForm list(1014 133 627 425))
+\a deleteForm->OK->value = t
+\o QUESTION (CLM-199): The following 1 items are marked for deletion.  Are you sure?
+\a nrSetWindowVisibility(mcMBXDLG "show")
+\a nrSetCurrentWindow(mcMBXDLG)
+\a nrResizeWindow(mcMBXDLG list(1193 300 268 91))
+\a mcMBXDLG->pushButton1->value = t
+\o Deleting cell "hff_leak" from library "HFF".
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(workingDialogForm)
+\o Did not delete cell 'HFF/hff_leak'.
+\o Failed to delete cell "hff_leak" at "/home/workspace/sudhu/HFF/hff_leak".
+\o Deletion of cell done. 1 of 1 failed.
+\a nrResizeWindow(workingDialogForm list(1193 279 268 133))
+\a nrResizeWindow(deleteForm list(1014 96 627 425))
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_leak"
+\a cdsLibManager->cellLineEdit->value = "hff_leak"
+\a nrResizeWindow(workingDialogForm list(1193 242 268 133))
+\a cdsLibManager->cellListBox->value = "hff_postlayout"
+\a cdsLibManager->cellLineEdit->value = "hff_postlayout"
+\a cdsLibManager->cellListBox->value = "hff_standby"
+\a cdsLibManager->cellLineEdit->value = "hff_standby"
+\a cdsLibManager->cellListBox->value = "hff_leak"
+\a cdsLibManager->cellLineEdit->value = "hff_leak"
+\a lmgrLogShowPopup("mainListPopup1" 82 84 2 "hff_leak")
+\a cdsLibManager->editDeleteButton->value = t
+\a nrSetCurrentWindow(deleteForm)
+\a nrResizeWindow(deleteForm list(1014 133 627 425))
+\a deleteForm->OK->value = t
+\o QUESTION (CLM-199): The following 1 items are marked for deletion.  Are you sure?
+\a nrSetWindowVisibility(mcMBXDLG "show")
+\a nrSetCurrentWindow(mcMBXDLG)
+\a nrResizeWindow(mcMBXDLG list(1193 300 268 91))
+\a mcMBXDLG->pushButton1->value = t
+\o Deleting cell "hff_leak" from library "HFF".
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(workingDialogForm)
+\o Did not delete cell 'HFF/hff_leak'.
+\o Failed to delete cell "hff_leak" at "/home/workspace/sudhu/HFF/hff_leak".
+\o Deletion of cell done. 1 of 1 failed.
+\a nrResizeWindow(workingDialogForm list(1193 279 268 133))
+\a nrResizeWindow(deleteForm list(1014 96 627 425))
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_leak"
+\a cdsLibManager->cellLineEdit->value = "hff_leak"
+\a nrResizeWindow(workingDialogForm list(1193 242 268 133))
+\a cdsLibManager->cellListBox->value = "hff_standby"
+\a cdsLibManager->cellLineEdit->value = "hff_standby"
+\a cdsLibManager->cellListBox->value = "hff"
+\a cdsLibManager->cellLineEdit->value = "hff"
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->cellListBox->value = "hff"
+\a cdsLibManager->cellLineEdit->value = "hff"
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->cellListBox->value = "hff"
+\a cdsLibManager->cellLineEdit->value = "hff"
+\o MPS request: edit design
+\a nrListItemAction(cdsLibManager->cellListBox 0 0)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff"
+\a cdsLibManager->cellLineEdit->value = "hff"
+\a cdsLibManager->cellListBox->value = "hff_standby"
+\a cdsLibManager->cellLineEdit->value = "hff_standby"
+\a cdsLibManager->cellListBox->value = "hff_postlayout"
+\a cdsLibManager->cellLineEdit->value = "hff_postlayout"
+\a cdsLibManager->viewListBox->value = "PavgVSVdd"
+\a cdsLibManager->viewLineEdit->value = "PavgVSVdd"
+\a lmgrLogShowPopup("mainListPopup2" 66 9 2 "PavgVSVdd")
+\a cdsLibManager->editDeleteButton->value = t
+\a nrSetCurrentWindow(deleteForm)
+\a nrResizeWindow(deleteForm list(1014 133 627 425))
+\a deleteForm->OK->value = t
+\o QUESTION (CLM-199): The following 1 items are marked for deletion.  Are you sure?
+\a nrSetWindowVisibility(mcMBXDLG "show")
+\a nrSetCurrentWindow(mcMBXDLG)
+\a nrResizeWindow(mcMBXDLG list(1193 300 268 91))
+\a mcMBXDLG->pushButton1->value = t
+\o Deleting view "PavgVSVdd" from cell "hff_postlayout" in library "HFF".
+\o Deleted cellview 'HFF/hff_postlayout/PavgVSVdd'.
+\o Deletion of 1 view done.
+\a cdsLibManager->viewLineEdit->value = "post"
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a nrResizeWindow(workingDialogForm list(1193 279 268 133))
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(workingDialogForm)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_postlayout"
+\a cdsLibManager->cellLineEdit->value = "hff_postlayout"
+\a nrResizeWindow(deleteForm list(1014 96 627 425))
+\a nrResizeWindow(workingDialogForm list(1193 242 268 133))
+\a cdsLibManager->cellListBox->value = "hff_leak"
+\a cdsLibManager->cellLineEdit->value = "hff_leak"
+\a cdsLibManager->cellListBox->value = "hff_core"
+\a cdsLibManager->cellLineEdit->value = "hff_core"
+\a cdsLibManager->viewListBox->value = "layout"
+\a cdsLibManager->viewLineEdit->value = "layout"
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\a cdsLibManager->libListBox->value = nil
+\a cdsLibManager->libLineEdit->value = ""
+\a cdsLibManager->cellListBox->value = nil
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->cellLineEdit->value = ""
+\a cdsLibManager->libListBox->value = "HFF"
+\a cdsLibManager->libLineEdit->value = "HFF"
+\a cdsLibManager->cellListBox->value = "hff_core"
+\a cdsLibManager->cellLineEdit->value = "hff_core"
+\a cdsLibManager->viewListBox->value = "layout"
+\a cdsLibManager->viewLineEdit->value = "layout"
+\a cdsLibManager->viewLineEdit->value = ""
+\a cdsLibManager->viewListBox->value = nil
+\a cdsLibManager->viewListBox->value = "layout"
+\a cdsLibManager->viewLineEdit->value = "layout"
+\a nrSetCurrentWindow(cdsLibManager)
+\a nrSetCurrentWindow(cdsLibManager)
+\o MPS service: shutdown
+\o libManager is exiting.
+\a exit(0)

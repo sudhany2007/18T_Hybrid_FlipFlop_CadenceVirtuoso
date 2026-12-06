@@ -1,0 +1,12 @@
+\o Program:		@(#)$CDS: cdsLibEditor version 6.1.8 - CAT37 10/18/2022 20:13 (sjfdcl1032) $
+\o Sub version:		sub-version  s292 
+\o Arguments:		-cdslib /home/vlsilab/sudhu/cds.lib -mpssession virtuoso504161 -mpshost cad4 -mpsversion 6.18 
+\o Working Directory:	cad4:/home/vlsilab/sudhu
+\o 64-bit offsets
+\a nrSetWindowVisibility(cdsLibEditor "show")
+\o Qt version: 		5.9.1
+\a nrSetCurrentWindow(cdsLibEditor)
+\a nrListItemAction(cdsLibEditor->mainTable 0 0)
+\o Active cell: 0 0 "cdsDefTechLib"
+\a nrResizeWindow(cdsLibEditor list(140 167 500 400))
+\a exit(0)

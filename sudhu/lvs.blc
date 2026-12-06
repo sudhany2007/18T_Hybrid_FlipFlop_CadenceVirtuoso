@@ -1,0 +1,4 @@
+"pmos(MOS)" "pmos(MOS)"
+"nmos(MOS)" "nmos(MOS)"
+"hff_core layout_final HFF" "hff_core schematic HFF" "nmos(MOS)" "pmos(MOS)"
+Devices filtered from layout

@@ -1,0 +1,6 @@
+Assura Errors & Warnings Search (PLEASE CAREFULLY REVIEW THESE MESSAGES)
+================================================================================
+WARNINGS & ERRORS found in Assura NVN Run Log file
+--------------------------------------------------------------------------------
+*ERROR* Can not evaluate parameter 'wp' on inst 'P8' in cell 'hff_core schematic HFF'
+        Parameter not found in this cell

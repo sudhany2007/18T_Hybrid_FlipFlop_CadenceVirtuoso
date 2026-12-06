@@ -1,0 +1,12 @@
+
+***** Begin Label Report *****
+
+ Label in cell 'hff_core layout_final HFF':
+  info: Assign pin label "DATA" at (0.1500, 19.8450) to layer `M1term'.
+  info: Assign pin label "CLK" at (0.1500, 22.5600) to layer `M1term'.
+  info: Assign pin label "GND" at (27.4650, 0.1500) to layer `M1term'.
+  info: Assign pin label "VDD" at (27.4650, 34.8400) to layer `M1term'.
+  info: Assign pin label "OUT" at (54.7800, 18.8000) to layer `M1term'.
+
+***** End of Label Report *****
+

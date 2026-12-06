@@ -1,0 +1,6 @@
+# 5
+simW=1e-06 fw=1e-06
+simW=2.5e-06 fw=2.5e-06
+simW=5e-07 fw=5e-07
+simW=1.25e-06 fw=1.25e-06
+$This is end of the device boxl file$

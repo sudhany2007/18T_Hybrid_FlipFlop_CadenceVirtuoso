@@ -1,0 +1,201 @@
+HFF (18T hybrid flip-flop), gpdk180, Virtuoso ADE L
+HOW EACH OF THE 5 ANALYSES WAS DONE
+=====================================================================
+
+COMMON SETUP (applies to all analyses unless stated)
+---------------------------------------------------------------------
+Library: HFF
+Cells: hff (flat schematic, testbench built in, no symbol)
+       hff_standby (copy of hff, used for the ON-Standby-ON test)
+       hff_core (clean cell used for the layout and LVS)
+Devices: gpdk180 nmos / pmos (models nmos1 / pmos1), L = 180n,
+         Fingers = 1, Multiplier = 1.
+Finger Width design variables in hff (Variables -> Copy From Cellview):
+  wp      = 1u     -> P1, P6, P7, P8
+  wp_pass = 1u     -> P2, P3
+  wp_mid  = 2.5u   -> P4, P5
+  wn      = 500n   -> N1, N8, N9, N10
+  wn_stk  = 500n   -> N2, N3
+  wn_mid  = 1.25u  -> N4, N5
+  wn_pass = 2.5u   -> N6, N7
+  (hff_core uses plain numbers instead of variables, because LVS
+   cannot read ADE variables.)
+Sources: V2 = vdc (VDD), V0 = vpulse (CLK), V1 = vpulse (DATA).
+Load: C0 = 10f from OUT to gnd.
+Default conditions: VDD 1.8 V, Setup -> Model Libraries: gpdk.scs
+  Section NN, Setup -> Temperature 27, tran accuracy conservative.
+Remove any stray empty variable (for example "v") from the
+  Variables panel.
+Parametric Analysis window columns:
+  Variable | Value | Sweep? | Range Type | Start Point | End Point |
+  Step Mode | Step Value
+  Range Type is always From/To, Step Mode always Linear, and
+  Step Value = number of points.
+After changing the model Section: Simulation -> Netlist -> Recreate,
+  then Display and check that the gpdk.scs include line ends with
+  section=<corner>.
+
+=====================================================================
+1. CLOCK-TO-Q DELAY
+=====================================================================
+Cell: hff. Base supplies saved in hff / schematic / spectre_state5
+  (from your notes).
+Sources:
+  V2  DC voltage = 1.8
+  V0 (CLK)  : V1 0, V2 1.8, Delay 1n, Rise 100p, Fall 100p,
+              Pulse width 900p, Period 2n
+  V1 (DATA) : V1 0, V2 1.8, Delay tdd, Rise 100p, Fall 100p,
+              Pulse width pw, Period 4n
+Variables: tdd = 2.2n, pw = 1.9n
+Analysis: tran, Stop Time 20n.
+Outputs -> Setup (one row each, Plot ticked):
+  tpLH =
+  delay(?wf1 v("/CLK" ?result "tran") ?value1 0.9 ?edge1 "rising" ?nth1 2 ?td1 0.0 ?tol1 nil ?wf2 v("/OUT" ?result "tran") ?value2 0.9 ?edge2 "rising" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil)
+  tpHL = delay(?wf1 v("/CLK" ?result "tran") ?value1 0.9 ?edge1 "rising" ?nth1 3 ?td1 0.0 ?tol1 nil ?wf2 v("/OUT" ?result "tran") ?value2 0.9 ?edge2 "falling" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil)
+  tpCQ =
+  ((delay(?wf1 v("/CLK" ?result "tran") ?value1 0.9 ?edge1 "rising" ?nth1 2 ?td1 0.0 ?tol1 nil ?wf2 v("/OUT" ?result "tran") ?value2 0.9 ?edge2 "rising" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil) / 2) + (delay(?wf1 v("/CLK" ?result "tran") ?value1 0.9 ?edge1 "rising" ?nth1 3 ?td1 0.0 ?tol1 nil ?wf2 v("/OUT" ?result "tran") ?value2 0.9 ?edge2 "falling" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil) / 2))
+Parametric analysis: none (single run, normal Run button).
+Result: read tpLH and tpHL in the Outputs table.
+  tpLH 110.66 ps, tpHL 113.14 ps,
+  tpCQ = (tpLH + tpHL) / 2 = 111.9 ps.
+
+=====================================================================
+2. SETUP AND HOLD TIME
+=====================================================================
+Same cell, sources, tran and outputs as analysis 1.
+Cutoff rule: a run "works" if tpLH is at or below nominal tpLH x 1.10.
+
+A) SETUP TIME (DATA rising, swept with tdd)
+  Variables: tdd = 2.2n, pw = 1.9n
+  Nominal tpLH (tdd = 2.2n) = 110.66 ps, cutoff = 121.7 ps.
+  Parametric window:
+  Variable  Value  Sweep?  Range  Start  End    Mode    Step
+  tdd       2.2n   yes     From/To 2.6n   2.75n  Linear  16
+  pw        1.9n   no
+  (First a coarse run 2.4n to 3.1n with 8 points to locate the
+   boundary, then the finer run above.)
+  Plot tpLH vs tdd (Axis -> Strip -> trace). Marker on the curve:
+  tdd_max = largest tdd with tpLH <= 121.7 ps = about 2.61n.
+  Setup time = 3.0 ns - tdd_max = 0.39 ns (390 ps).
+  The 3.0 ns is the rising CLK edge being tested.
+  tpDQ = setup + tpCQ = 390 + 111.9 = about 502 ps (by hand).
+
+B) HOLD TIME (DATA falling, swept with pw)
+  Variables: tdd = 1.5n (fixed), pw = 1.9n for the baseline run.
+  Baseline run: tpLH about 109.7 ps, cutoff = 120.8 ps.
+  Parametric window:
+  Variable  Value  Sweep?  Range  Start  End    Mode    Step
+  tdd       1.5n   no
+  pw        1.9n   yes     From/To 1.3n   1.4n   Linear  11
+  (First a coarse run 0.9n to 1.6n with 8 points. Points where OUT
+   misses the 1 have no tpLH value and show as gaps.)
+  pw_min = smallest pw with tpLH <= 120.8 ps = 1.33n.
+  Hold time = pw_min - 1.40 ns = -0.07 ns (-70 ps).
+  (DATA starts falling at 1.5n + 0.1n rise + pw = 1.6 ns + pw. The
+   clock edge is at 3.0 ns, so DATA falls at pw - 1.40 ns relative
+   to the clock edge.)
+
+=====================================================================
+3. ON-STANDBY-ON WAVEFORM (paper Fig. 3)
+=====================================================================
+Cell: hff_standby (copy of hff).
+Change V0 (CLK) and V1 (DATA): Cell Name vpulse -> vpwlf (analogLib),
+  Apply. Set PWL file name to the full path of the file:
+  V0 -> clk_fig3.txt     V1 -> data_fig3.txt
+  Leave Delay time empty (V1 keeps "tdd" after the change, so clear it).
+Files: lines of "time_in_seconds voltage", levels 0 and 1.8 V,
+  100 ps edges centred on the edge times below.
+  CLK starts high. Edges (ns):
+    fall 2, rise 4, fall 6, rise 8, fall 10, rise 12, fall 14,
+    rise 16, fall 18, [standby low]
+    rise 34, fall 36, rise 38, fall 40, rise 42, fall 44, rise 46,
+    (high) fall 50, rise 52, fall 54, rise 56, fall 58, rise 60,
+    fall 62, rise 64, fall 66, [standby low]
+    rise 82, fall 84, rise 86, fall 88, rise 90, fall 92,
+    rise 94 (stays high to 100)
+  DATA starts low. Edges (ns):
+    rise 8, fall 18, rise 26, fall 36, rise 44, fall 54, rise 62,
+    fall 72, rise 80, fall 90, rise 98
+Analysis: tran, Stop Time 100n.
+Parametric analysis: none.
+Plot CLK, DATA, OUT, master, u1, u2, a, b.
+Expected OUT edges: falls 4, rises 12, falls 38, rises 46, falls 56,
+  rises 64, falls 94 (each plus about 0.1 ns). OUT, a and b hold
+  during standby (18-34 ns and 66-82 ns).
+
+=====================================================================
+4. POWER VS VDD
+=====================================================================
+Cell: hff.
+Sources:
+  V2  DC voltage = vdd
+  V0 (CLK)  : V1 0, V2 vdd, Delay 5n, Rise 100p, Fall 100p,
+              Pulse width 4.9n, Period 10n          (100 MHz)
+  V1 (DATA) : V1 0, V2 vdd, Delay tdd, Rise 100p, Fall 100p,
+              Pulse width pw, Period 20n   (toggles every clock cycle)
+Variables: vdd = 1.8, tdd = 11n, pw = 9.9n
+Analysis: tran, Stop Time 105n, Accuracy conservative.
+Outputs -> Setup:
+  Pavg =
+  -1 * average(clip((VAR("vdd") * i("/V2/PLUS" ?result "tran") + v("/CLK" ?result "tran") * i("/V0/PLUS" ?result "tran") + v("/DATA" ?result "tran") * i("/V1/PLUS" ?result "tran")) 25n 105n))
+  OUT_check = value(v("/OUT" ?result "tran") 104n)
+    (called OUTPUT_level in your notes; should equal vdd when the
+     flip-flop works)
+  tpLH, tpHL, tpCQ: same expressions as analysis 1 with both
+    "?value1 0.9" and "?value2 0.9" replaced by
+    "?value1 (VAR("vdd") / 2)" and "?value2 (VAR("vdd") / 2)".
+Parametric window:
+  Variable  Value  Sweep?  Range  Start  End    Mode    Step
+  tdd       11n    no      From/To 2.6n   2.75n  Linear  16
+  pw        9.9n   no      From/To 0.9n   1.6n   Linear  8
+  vdd       1.8    yes     From/To 0.8    1.8    Linear  11
+Run. Plot Pavg vs vdd and tpCQ vs vdd (Axis -> Strip -> trace).
+Check that OUT_check equals vdd at every point.
+
+=====================================================================
+5. PVT (process, voltage, temperature)
+=====================================================================
+Cell: hff.
+Sources (clock set by fclk, left over from the power-vs-frequency run):
+  V2  DC voltage = vdd
+  V0 (CLK)  : V1 0, V2 vdd, Delay 0.5/fclk, Rise 100p, Fall 100p,
+              Pulse width 0.5/fclk-1e-10, Period 1/fclk
+  V1 (DATA) : V1 0, V2 vdd, Delay 1/fclk, Rise 100p, Fall 100p,
+              Pulse width 1/fclk-1e-10, Period 2/fclk
+Variables: fclk = 100e6, vdd = 1.8, tdd = 11n, pw = 9.9n
+Analysis: tran, Stop Time 105n, Accuracy conservative.
+Outputs -> Setup:
+  tpCQ (ignores start-up edges, thresholds follow vdd) =
+  ((delay(?wf1 clip(v("/CLK" ?result "tran") 12n 105n) ?value1 (VAR("vdd") / 2) ?edge1 "rising" ?nth1 1 ?td1 0.0 ?tol1 nil ?wf2 clip(v("/OUT" ?result "tran") 12n 105n) ?value2 (VAR("vdd") / 2) ?edge2 "rising" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil) / 2) + (delay(?wf1 clip(v("/CLK" ?result "tran") 12n 105n) ?value1 (VAR("vdd") / 2) ?edge1 "rising" ?nth1 2 ?td1 0.0 ?tol1 nil ?wf2 clip(v("/OUT" ?result "tran") 12n 105n) ?value2 (VAR("vdd") / 2) ?edge2 "falling" ?nth2 1 ?tol2 nil ?td2 nil ?stop nil ?multiple nil) / 2))
+  OUT_check = value(v("/OUT" ?result "tran") 104n)
+  Only tpCQ and OUT_check have Plot ticked.
+  Plotting mode = Append (Outputs pane, or Results -> Plotting Mode).
+Parametric window:
+  Variable  Value  Sweep?  Range  Start  End    Mode    Step
+  tdd       11n    no      From/To 2.6n   2.75n  Linear  16
+  pw        9.9n   no      From/To 0.9n   1.6n   Linear  8
+  vdd       1.8    yes     From/To 1      1.8    Linear  5
+  fclk      100e6  no      From/To 100e6  1e9    Linear  10
+Procedure, repeated for each temperature (27, then 100):
+  1. Setup -> Temperature = 27 (or 100).
+  2. For each corner in the order NN, SS, SF, FS, FF:
+     a. Setup -> Model Libraries: Section of gpdk.scs = corner
+        (capital letters), press Enter, OK.
+     b. Simulation -> Netlist -> Recreate, then Display and check
+        the include line ends with section=<corner>.
+     c. Run the parametric analysis (only vdd ticked). With Append,
+        each corner's tpCQ curve is added to the same graph.
+  Curve order in the plot: NN, SS, SF, FS, FF (the legend only says
+  tpCQ).
+FS corner: at low vdd the flip-flop gives no output. If the first
+  sweep point fails, the whole sweep stops, so raise Start Point
+  (FS worked from 1.4 V at 100 C, and only from about 1.6 V at 27 C).
+Results: two graphs (27 C and 100 C) and a table of tpCQ at 1.0 V
+  and 1.8 V for every corner.
+
+=====================================================================
+CHECK THESE (not in your notes, taken from the earlier chat)
+- Base CLK values in analyses 1 and 2 (Delay 1n, Pulse width 900p,
+  Period 2n).
+- Stop Time 20n and the accuracy setting for analyses 1 to 3.
+- The coarse/intermediate sweep ranges listed for setup and hold.

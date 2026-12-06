@@ -1,0 +1,43 @@
+C pmos(MOS) pmos(MOS)
+N D D
+N G G
+N S S
+N B B
+
+C nmos(MOS) nmos(MOS)
+N D D
+N G G
+N S S
+N B B
+
+C "hff_core schematic HFF" "hff_core layout_final HFF"
+N b avC7
+N a avC11
+N u2 avC12
+N master avC6
+N u1 avC10
+N net1 avC8
+N GND GND
+N DATA DATA
+N VDD VDD
+N CLK CLK
+N OUT OUT
+I N10 avD21_10
+I N6 avD21_5
+I N8 avD21_6
+I N9 avD21_7
+I N7 avD21_8
+I N5 avD21_9
+I N4 avD21_4
+I N3 avD21_2
+I N2 avD21_3
+I N1 avD21_1
+I P8 avD27_8
+I P7 avD27_6
+I P6 avD27_5
+I P5 avD27_7
+I P4 avD27_3
+I P2 avD27_2
+I P3 avD27_4
+I P1 avD27_1
+
