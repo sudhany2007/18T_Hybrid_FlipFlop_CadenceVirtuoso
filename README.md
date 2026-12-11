@@ -34,7 +34,7 @@ A full-custom VLSI implementation of an 18-transistor Hybrid Flip-Flop (HFF) in 
 
 - `sudhu/` — Cadence design and simulation files
 - [Project Report](./HFF_Project_Report.pdf) — Detailed methodology, analysis and results
-- [Demonstration Video](https://drive.google.com/file/d/15mak6-Y4iv_InY2m0tEDxIOPAvVDd-z7/view?usp=sharing) — Project walkthrough and simulation results
+- [Demonstration Video](https://drive.google.com/file/d/1t9kM2O13M014UjrBHY6nlsv4JJVcjr4v/view?usp=sharing) — Project walkthrough and simulation results
 
 ## Accessing the Design
 
